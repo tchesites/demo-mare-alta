@@ -1,0 +1,50 @@
+---
+import { whatsappLink } from '../data/negocio.js';
+---
+
+<div class="announce">
+  <div class="wrap announce-in">
+    <span>
+      <i class="dot"></i> Hoje: <strong data-today-place>Orla do Porto</strong>
+    </span>
+    <span class="announce-right">
+      Do fim de tarde até acabar o gelo ·
+      <a href="#agenda">ver agenda →</a>
+    </span>
+  </div>
+</div>
+
+<header class="topbar" data-header>
+  <div class="wrap topbar-in">
+    <a class="logo" href="#inicio" aria-label="Maré Alta — voltar ao início">
+      <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M20.6 3.4C12.4 3.2 5.6 7.1 4.2 14.5c-.4 2 .1 4.6 1.7 6.1 1.5 1.5 4 1.9 6 1.3C19 20.2 20.8 11.7 20.6 3.4Zm-14 15.8c.8-4.9 4-8.6 8.9-10.4-4.1 2.4-6.6 5.9-7.5 10.2l-1.4.2Z"
+        ></path>
+      </svg>
+      <span class="logo-mare">maré</span><span class="logo-alta">alta</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#agenda">Onde estamos</a>
+      <a href="#sobre">A Maré Alta</a>
+      <a href="#natal">Natal</a>
+    </nav>
+
+    <div class="top-actions">
+      <a class="today-mini" href="#agenda">
+        <span class="pulse"></span> Hoje: <span data-today-place>Orla do Porto</span>
+      </a>
+      <a
+        class="btn btn-sm"
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener"
+      >
+        WhatsApp <span>↗</span>
+      </a>
+    </div>
+  </div>
+</header>

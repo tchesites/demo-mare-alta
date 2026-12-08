@@ -1,0 +1,119 @@
+---
+import { negocio } from '../data/negocio.js';
+
+const dias = [
+  { curto: 'Seg', valor: 1, local: 'Orla do Porto' },
+  { curto: 'Ter', valor: 2, local: 'Orla do Porto' },
+  { curto: 'Qua', valor: 3, local: 'Orla do Porto' },
+  { curto: 'Qui', valor: 4, local: 'Orla do Porto' },
+  { curto: 'Sex', valor: 5, local: 'Orla do Porto' },
+  { curto: 'Sáb', valor: 6, local: 'Orla do Porto + Píer do Sol' },
+  { curto: 'Dom', valor: 0, local: 'Píer do Sol' },
+];
+---
+
+<section class="section agenda" id="agenda">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow light">Agenda da semana</p>
+        <h2>A gente desembarca.<br /><em>Você encontra.</em></h2>
+      </div>
+      <p class="section-lead light">
+        A banca muda de lugar. O frescor, não. Do fim de tarde até acabar o
+        gelo.
+      </p>
+    </div>
+
+    <div class="agenda-grid">
+      <div class="agenda-today-card" data-reveal>
+        <p class="eyebrow">Hoje</p>
+        <strong data-today-place>Orla do Porto</strong>
+        <p data-today-meta>seg a sáb</p>
+        <a
+          class="btn btn-cream"
+          href={negocio.locais[0].mapa}
+          data-today-map
+          target="_blank"
+          rel="noopener">Como chegar <span>↗</span></a
+        >
+        <div class="agenda-today-note">
+          <span class="pulse"></span>
+          <span>Se a chuva apertar, a gente avisa nos stories.</span>
+        </div>
+      </div>
+
+      <div class="agenda-week" data-reveal>
+        <div class="week-head" aria-hidden="true">
+          <span></span>
+          <span data-week-day="1">Seg</span>
+          <span data-week-day="2">Ter</span>
+          <span data-week-day="3">Qua</span>
+          <span data-week-day="4">Qui</span>
+          <span data-week-day="5">Sex</span>
+          <span data-week-day="6">Sáb</span>
+          <span data-week-day="0">Dom</span>
+        </div>
+
+        <div class="week-row calc">
+          <span class="week-label">Orla do Porto</span>
+          <i class="on" data-week-day="1"></i>
+          <i class="on" data-week-day="2"></i>
+          <i class="on" data-week-day="3"></i>
+          <i class="on" data-week-day="4"></i>
+          <i class="on" data-week-day="5"></i>
+          <i class="on" data-week-day="6"></i>
+          <i data-week-day="0"></i>
+        </div>
+
+        <div class="week-row rio">
+          <span class="week-label">Píer do Sol</span>
+          <i data-week-day="1"></i>
+          <i data-week-day="2"></i>
+          <i data-week-day="3"></i>
+          <i data-week-day="4"></i>
+          <i data-week-day="5"></i>
+          <i class="on" data-week-day="6"></i>
+          <i class="on" data-week-day="0"></i>
+        </div>
+
+        <div class="week-legend">
+          <span><i class="calc-dot"></i> Orla do Porto · seg a sáb</span>
+          <span><i class="rio-dot"></i> Píer do Sol · sáb e dom</span>
+        </div>
+
+        <div class="week-mobile">
+          {
+            dias.map((dia) => (
+              <div data-week-day={dia.valor}>
+                <span>{dia.curto}</span>
+                <strong>{dia.local}</strong>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="places" data-reveal>
+      {
+        negocio.locais.map((local) => (
+          <a class="place" href={local.mapa} target="_blank" rel="noopener">
+            <span class="place-pin" aria-hidden="true">⌖</span>
+            <div>
+              <small>{local.dias}</small>
+              <strong>{local.nome}</strong>
+              <p>{local.descricao}</p>
+            </div>
+            <span class="place-link">Abrir no mapa ↗</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="agenda-note">
+      Agenda extra, chuva e novidades:
+      <a href={negocio.instagramUrl} target="_blank" rel="noopener">{negocio.instagramHandle}</a>
+    </p>
+  </div>
+</section>

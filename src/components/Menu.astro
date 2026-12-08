@@ -1,0 +1,64 @@
+---
+import { negocio, whatsappSabor } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+---
+
+<section class="section menu" id="cardapio">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">O cardápio</p>
+        <h2>Cinco sabores.<br /><em>Uma vibe.</em></h2>
+      </div>
+      <p class="section-lead">
+        Tudo 100% natural, 300 ml e gelado do jeito certo. Escolhe o teu e chama
+        a gente.
+      </p>
+    </div>
+
+    <div class="menu-grid">
+      <figure class="menu-photo" data-reveal>
+        <img
+          src={url('/images/cans-line.webp')}
+          alt="Drink natural da Maré Alta com manga e fruta"
+          width="1200"
+          height="1800"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <span>300 ml</span> A linha inteira, direto da banca.
+        </figcaption>
+      </figure>
+
+      <div class="flavors" data-reveal>
+        {
+          negocio.sabores.map((sabor, index) => (
+            <a
+              class="flavor"
+              href={whatsappSabor(sabor.nome)}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="flavor-num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="flavor-dot" style={`--dot: ${sabor.cor}`}></span>
+              <span class="flavor-info">
+                <strong>{sabor.nome}</strong>
+                <small>{sabor.descricao}</small>
+              </span>
+              <span class="flavor-size">300 ml</span>
+              <span class="flavor-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="menu-foot" data-reveal>
+      <p>
+        Não sabe qual? Conta a tua maré no WhatsApp que a gente indica.
+      </p>
+      <p><strong>Valores e sabores do dia</strong> direto com a gente.</p>
+    </div>
+  </div>
+</section>

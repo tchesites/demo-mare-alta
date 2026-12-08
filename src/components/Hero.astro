@@ -1,0 +1,85 @@
+---
+import { negocio } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+
+const mapaPadrao = negocio.locais[0].mapa;
+---
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Maré Alta · Porto do Sol, BA</p>
+      <h1>Qual é a sua <em>maré</em> hoje?</h1>
+      <p class="lead">
+        Bebidas 100% naturais, com fruta de verdade dentro da garrafa. A gente
+        monta a banca, abre o gelo e espera você na orla.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#cardapio">Ver o cardápio <span>→</span></a>
+        <a class="btn btn-outline" href="#agenda">Onde estamos hoje</a>
+      </div>
+
+      <div class="today-card">
+        <div class="today-main">
+          <span class="pulse"></span>
+          <div>
+            <small data-today-day>Hoje</small>
+            <strong data-today-place>Orla do Porto</strong>
+          </div>
+        </div>
+        <div class="today-meta">
+          <span data-today-meta>seg a sáb</span>
+          <a href={mapaPadrao} data-today-map target="_blank" rel="noopener"
+            >Como chegar ↗</a
+          >
+        </div>
+      </div>
+
+      <p class="hero-note">
+        Agenda sujeita à chuva. Confirma nos <a
+          href={negocio.instagramUrl}
+          target="_blank"
+          rel="noopener">stories</a
+        > antes de sair de casa.
+      </p>
+    </div>
+
+    <div class="hero-media" aria-hidden="true">
+      <div class="sun-ring"></div>
+
+      <figure class="hero-photo">
+        <img
+          src={url('/images/owner.webp')}
+          alt="Drink natural da Maré Alta contra o pôr do sol"
+          width="1200"
+          height="1800"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="hero-inset">
+        <img
+          src={url('/images/cans-close.webp')}
+          alt="Suco natural da Maré Alta sendo servido"
+          width="1200"
+          height="1800"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>300 ml de fruta de verdade</figcaption>
+      </figure>
+
+      <div class="hero-badge">
+        <div>
+          <strong>12K</strong>
+          <span>curtidas no<br />primeiro vídeo</span>
+        </div>
+      </div>
+
+      <div class="hero-vertical">natural · gelada · porto do sol</div>
+    </div>
+  </div>
+</section>

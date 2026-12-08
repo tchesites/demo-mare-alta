@@ -1,0 +1,62 @@
+---
+import { negocio, whatsappNatal } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+---
+
+<section class="section natal" id="natal">
+  <div class="wrap natal-grid">
+    <div class="natal-copy" data-reveal>
+      <p class="eyebrow gold">Save the date · 20/12</p>
+      <h2>O Natal da Maré Alta<br />tem <em>sabor surpresa.</em></h2>
+      <p>
+        Uma edição limitada, feita pra brindar a temporada. Dia 20/12, nas
+        bancas. O sabor? A gente ainda não conta.
+      </p>
+
+      <div class="countdown" id="countdown" data-target={negocio.natalData}>
+        <div><strong data-days>00</strong><span>dias</span></div>
+        <div><strong data-hours>00</strong><span>horas</span></div>
+        <div><strong data-minutes>00</strong><span>min</span></div>
+        <div><strong data-seconds>00</strong><span>seg</span></div>
+      </div>
+
+      <div class="natal-actions">
+        <a class="btn" href={whatsappNatal} target="_blank" rel="noopener"
+          >Quero ser avisado <span>→</span></a
+        >
+        <a
+          class="btn btn-ghost"
+          href={negocio.instagramUrl}
+          target="_blank"
+          rel="noopener">Chutar no Instagram</a
+        >
+      </div>
+
+      <p class="natal-note">
+        Edição limitada, por tempo especial. Quando acabar, acabou.
+      </p>
+    </div>
+
+    <div class="natal-media" data-reveal>
+      <div class="natal-card">
+        <div class="natal-card-top">
+          <span>Maré Alta</span><span>20 · 12 · 2026</span>
+        </div>
+        <img
+          src={url('/images/christmas.webp')}
+          alt="Bebida da edição limitada de Natal da Maré Alta"
+          width="1200"
+          height="1600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="natal-card-bottom">
+          <span>Edição limitada</span><span>Sabor surpresa</span>
+        </div>
+      </div>
+      <div class="natal-spark s1" aria-hidden="true">✦</div>
+      <div class="natal-spark s2" aria-hidden="true">✦</div>
+      <div class="natal-spark s3" aria-hidden="true">✧</div>
+    </div>
+  </div>
+</section>

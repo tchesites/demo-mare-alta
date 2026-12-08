@@ -1,0 +1,63 @@
+---
+import { negocio } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+
+const posts = [
+  {
+    imagem: '/images/first-video.webp',
+    alt: 'Drink da Maré Alta com laranja e hortelã',
+  },
+  {
+    imagem: '/images/cart-sunset.webp',
+    alt: 'Drink da Maré Alta com limão e gelo',
+  },
+  {
+    imagem: '/images/cans-line.webp',
+    alt: 'Drink da Maré Alta com manga',
+  },
+  {
+    imagem: '/images/christmas.webp',
+    alt: 'Edição de Natal da Maré Alta',
+  },
+];
+---
+
+<section class="insta">
+  <div class="wrap">
+    <div class="insta-head" data-reveal>
+      <div>
+        <p class="eyebrow">{negocio.instagramHandle}</p>
+        <h2>A vida como ela é.</h2>
+      </div>
+      <a
+        class="btn btn-outline"
+        href={negocio.instagramUrl}
+        target="_blank"
+        rel="noopener">Seguir no Instagram <span>↗</span></a
+      >
+    </div>
+
+    <div class="insta-grid" data-reveal>
+      {
+        posts.map((post) => (
+          <a
+            class="insta-item"
+            href={negocio.instagramUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src={url(post.imagem)}
+              alt={post.alt}
+              width="1200"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span>Ver no Instagram ↗</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

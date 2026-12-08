@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Manrope:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #081f14;
+        color: #f6eedc;
+        font-family: 'Manrope', sans-serif;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: 66px 72px;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 28%;
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(8, 31, 20, 0.98) 0%, rgba(8, 31, 20, 0.92) 44%, rgba(8, 31, 20, 0.25) 76%, rgba(8, 31, 20, 0.05) 100%),
+          linear-gradient(0deg, rgba(8, 31, 20, 0.6), transparent 62%);
+      }
+      .copy { position: relative; z-index: 2; max-width: 700px; }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -0.075em;
+        line-height: 1;
+        margin-bottom: 28px;
+      }
+      .logo svg { width: 33px; height: 33px; color: #f4b63f; }
+      .logo .mare { color: #f6eedc; }
+      .logo .alta { color: #f26a21; }
+      h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 82px;
+        font-weight: 500;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        max-width: 650px;
+      }
+      h1 em { color: #f4b63f; font-weight: 500; }
+      p {
+        margin-top: 18px;
+        max-width: 540px;
+        font-size: 21px;
+        line-height: 1.36;
+        color: rgba(246, 238, 220, 0.82);
+      }
+      .tag {
+        margin-top: 26px;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: #f26a21;
+        color: #123d2a;
+        border-radius: 999px;
+        padding: 11px 20px;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .side {
+        position: absolute;
+        right: 56px;
+        top: 54px;
+        z-index: 2;
+        text-align: right;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(246, 238, 220, 0.62);
+      }
+      .side strong {
+        display: block;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 35px;
+        letter-spacing: -0.04em;
+        color: #f4b63f;
+        line-height: 1;
+        margin-bottom: 5px;
+      }
+      .badge {
+        position: absolute;
+        right: 62px;
+        bottom: 60px;
+        z-index: 2;
+        width: 148px;
+        height: 148px;
+        border-radius: 50%;
+        background: #f26a21;
+        color: #123d2a;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        border: 3px solid #f6eedc;
+        transform: rotate(-7deg);
+        font-weight: 800;
+      }
+      .badge strong {
+        display: block;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 45px;
+        line-height: 0.82;
+        letter-spacing: -0.04em;
+      }
+      .badge span {
+        display: block;
+        margin-top: 5px;
+        font-size: 10px;
+        line-height: 1.25;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .demo {
+        position: absolute;
+        left: 72px;
+        bottom: 22px;
+        z-index: 2;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(246, 238, 220, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img class="bg" src="../public/images/cheers.webp" alt="" />
+      <div class="scrim"></div>
+
+      <div class="copy">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M20.6 3.4C12.4 3.2 5.6 7.1 4.2 14.5c-.4 2 .1 4.6 1.7 6.1 1.5 1.5 4 1.9 6 1.3C19 20.2 20.8 11.7 20.6 3.4Zm-14 15.8c.8-4.9 4-8.6 8.9-10.4-4.1 2.4-6.6 5.9-7.5 10.2l-1.4.2Z"
+            />
+          </svg>
+          <span class="mare">maré</span><span class="alta">alta</span>
+        </div>
+
+        <h1>Qual é a sua<br /><em>maré</em> hoje?</h1>
+        <p>Bebidas 100% naturais, com fruta de verdade. Feitas em Porto do Sol — BA.</p>
+        <div class="tag">marealta.drinks · 300 ml</div>
+      </div>
+
+      <div class="side"><strong>Porto do Sol</strong>BA · Brasil</div>
+
+      <div class="badge">
+        <div><strong>12K</strong><span>curtidas no<br />1º vídeo</span></div>
+      </div>
+
+      <div class="demo">Projeto demonstrativo · Tchê Sites</div>
+    </div>
+  </body>
+</html>

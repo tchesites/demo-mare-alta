@@ -1,0 +1,35 @@
+---
+import { whatsappLink } from '../data/negocio.js';
+import { url } from '../utils/url.js';
+---
+
+<section class="final">
+  <div class="wrap final-grid">
+    <div class="final-copy" data-reveal>
+      <p class="eyebrow">Bateu a sede?</p>
+      <h2>A gente tá<br /><em>na rua.</em></h2>
+      <p>
+        Hoje: <strong data-today-place>Orla do Porto</strong>. Amanhã, o píer.
+        Vem no fim de tarde.
+      </p>
+      <div class="final-actions">
+        <a class="btn" href={whatsappLink()} target="_blank" rel="noopener"
+          >Chamar no WhatsApp <span>→</span></a
+        >
+        <a class="btn btn-outline" href="#cardapio">Ver o cardápio</a>
+      </div>
+    </div>
+
+    <figure class="final-photo" data-reveal>
+      <img
+        src={url('/images/cheers.webp')}
+        alt="Drink da Maré Alta erguido contra o pôr do sol"
+        width="1200"
+        height="1800"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Saúde, Porto do Sol.</figcaption>
+    </figure>
+  </div>
+</section>
